@@ -11,11 +11,26 @@ $templateAsset = static function ($path) use ($templateBaseUrl, $templateEscape)
 };
 $templateTitle = $pageTitle ?? 'AnalisaData | Hospital Data Intelligence';
 $templateDescription = $pageDescription ?? 'Platform analisis data rumah sakit untuk mendukung pengambilan keputusan.';
-$templateModuleAssets = ['css' => [], 'js' => []];
-$templateController = ltrim((string) service('router')->controllerName(), '\\');
-if (strcasecmp($templateController, 'App\\Modules\\WelcomePage\\Controllers\\Welcomepage') === 0) {
-    $templateModuleAssets['css'] = ['css/welcomepage/welcome.css', 'css/root/banner.css'];
-    $templateModuleAssets['js'] = ['js/welcomepage/welcome.js'];
+$templateModuleCandidates = [];
+$templateSegment = strtolower((string) service('uri')->getSegment(1, ''));
+if (preg_match('/^[a-z0-9_-]+$/D', $templateSegment)) {
+    $templateModuleCandidates[] = $templateSegment;
+}
+$templateControllerParts = explode('\\', ltrim((string) service('router')->controllerName(), '\\'));
+if (($templateControllerParts[0] ?? '') === 'App' && ($templateControllerParts[1] ?? '') === 'Modules') {
+    $templateModule = strtolower($templateControllerParts[2] ?? '');
+    if (preg_match('/^[a-z0-9_-]+$/D', $templateModule)) {
+        $templateModuleCandidates[] = $templateModule;
+    }
+}
+$templateModuleCandidates = array_unique($templateModuleCandidates);
+$templateModuleCss = [];
+foreach ($templateModuleCandidates as $templateModule) {
+    $templateCssDirectory = FCPATH . 'assets/css/' . $templateModule;
+    if (is_dir($templateCssDirectory)) {
+        $templateModuleCss = glob($templateCssDirectory . '/*.css') ?: [];
+        break;
+    }
 }
 ?>
 <meta charset="utf-8" />
@@ -35,6 +50,8 @@ if (strcasecmp($templateController, 'App\\Modules\\WelcomePage\\Controllers\\Wel
 <link rel="stylesheet" href="<?= $templateAsset('plugins/global/bootstrap-icons/bootstrap-icons.min.css') ?>" />
 <link rel="stylesheet" href="<?= $templateAsset('plugins/global/fontawesome-6.5.1/css/all.min.css') ?>" />
 <link rel="stylesheet" href="<?= $templateAsset('css/root/navigation-menu.css') ?>" />
-<?php foreach ($templateModuleAssets['css'] as $templateCss): ?>
-<link rel="stylesheet" href="<?= $templateAsset($templateCss) ?>" />
+<link rel="stylesheet" href="<?= $templateAsset('css/root/theme.css') ?>" />
+<?php foreach ($templateModuleCss as $templateCss): ?>
+<link rel="stylesheet" href="<?= $templateAsset('css/' . $templateModule . '/' . basename($templateCss)) ?>" />
 <?php endforeach; ?>
+<link rel="stylesheet" href="<?= $templateAsset('css/root/banner.css') ?>" />

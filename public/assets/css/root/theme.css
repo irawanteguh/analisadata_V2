@@ -1,0 +1,98 @@
+#kt_body .nav-line-tabs .nav-item .nav-link {
+    color: #62858b;
+    border-bottom: 2px solid transparent;
+    background-color: transparent;
+}
+#kt_body .nav-line-tabs .nav-item .nav-link:hover,
+#kt_body .nav-line-tabs .nav-item .nav-link.active,
+#kt_body .nav-line-tabs .nav-item.show .nav-link {
+    color: #087e82;
+    border-bottom-color: #087e82;
+    background-color: transparent;
+}
+#kt_body .nav-line-tabs .nav-link:focus-visible {
+    outline: 2px solid #087e82;
+    outline-offset: 3px;
+}
+#kt_body :is(.app-action, .btn-icon-primary) {
+    color: #087e82;
+}
+#kt_body :is(.app-action, .btn-icon-primary) .svg-icon svg [fill]:not([fill="none"]) {
+    fill: currentColor;
+}
+#kt_body :is(.app-action, .btn-icon-primary):is(:hover, :focus-visible, .active, .show) {
+    color: #087e82;
+    background-color: #eaf6f4;
+}
+#kt_body :is(.app-action, .btn-icon-primary):focus-visible {
+    outline: 2px solid #087e82;
+    outline-offset: 3px;
+}
+#kt_body .app-toolbar-period {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 6px 4px 12px;
+    border: 1px solid #d9e9e6;
+    border-radius: 9px;
+    background: #eaf6f4;
+}
+#kt_body .app-toolbar-period label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    font-size: 12px;
+    white-space: nowrap;
+}
+#kt_body .app-toolbar-period label i { color: #087e82; }
+#kt_body .app-toolbar-period > select { width: 90px; background-color: #ffffff; border-color: #d9e9e6; }
+#kt_body .app-toolbar-period .select2-container { min-width: 90px; }
+#kt_body .app-toolbar-period .select2-selection {
+    min-height: 29px;
+    border: 1px solid #d9e9e6;
+    background: linear-gradient(180deg, #ffffff 0%, #f8fbfa 100%);
+    font-size: 11px;
+}
+#kt_body .app-toolbar-period .select2-container--focus .select2-selection,
+#kt_body .app-toolbar-period .select2-container--open .select2-selection { border-color: #087e82; }
+/* Solid white toolbar matching the header navigation. */
+body.analisa-admin-layout #kt_toolbar {
+    background: #ffffff !important;
+    padding: 0;
+    margin: 0;
+    border-top: 1px solid #eff2f5;
+    border-bottom: 0;
+    box-shadow: 0 10px 30px 0 rgba(82, 63, 105, .05);
+}
+body.analisa-admin-layout #kt_toolbar_container { min-height: 55px; gap: 12px; flex-wrap: wrap; }
+body.analisa-admin-layout #kt_toolbar .page-title { min-height: 55px; }
+body.analisa-admin-layout #kt_toolbar .page-title h1 { font-size: 15px !important; }
+body.analisa-admin-layout.toolbar-enabled #kt_post { padding-top: 0; }
+@media (max-width: 767.98px) {
+    body.analisa-admin-layout #kt_toolbar_container { padding-block: 6px; gap: 4px 12px; }
+    body.analisa-admin-layout #kt_toolbar .page-title { min-height: 32px; }
+}
+#kt_body .select2-container--default .select2-results__option--highlighted[aria-selected],
+#kt_body .select2-container--default .select2-results__option--highlighted.select2-results__option--selectable {
+    background-color: #087e82;
+    color: #ffffff;
+}
+#kt_body .select2-container--default .select2-results__option[aria-selected="true"]:not(.select2-results__option--highlighted),
+#kt_body .select2-container--default .select2-results__option--selected:not(.select2-results__option--highlighted) {
+    background-color: #eaf6f4;
+    color: #087e82;
+}
+#kt_body .select2-container .select2-dropdown .select2-results__option.select2-results__option--highlighted,
+#kt_body .select2-container .select2-dropdown .select2-results__option.select2-results__option--highlighted:hover,
+#kt_body .select2-container .select2-dropdown .select2-results__option--selectable:hover,
+#kt_body .select2-container .select2-dropdown .select2-results__option[aria-selected]:hover {
+    background-color: #087e82 !important;
+    color: #ffffff !important;
+}
+#kt_body .select2-container .select2-dropdown .select2-results__option.select2-results__option--selected,
+#kt_body .select2-container .select2-dropdown .select2-results__option[aria-selected="true"],
+#kt_body .select2-container .select2-dropdown .select2-results__option.select2-results__option--selected:hover {
+    background-color: #087e82 !important;
+    color: #ffffff !important;
+}

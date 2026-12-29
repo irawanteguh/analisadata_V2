@@ -33,7 +33,21 @@ Menu yang sesuai URL mendapat class `active` dan `aria-current="page"`. Induk si
 
 Referensi tabel dan asumsi relasi dijelaskan di [referensi database](../database/table-reference.md). Menu yang tampil tidak menggantikan otorisasi rute.
 
+## Tema komponen bersama
+
+`public/assets/css/root/theme.css` dimuat sekali melalui head.php untuk semua halaman admin. Tema ini melengkapi CSS navigasi, dengan aturan berikut.
+
+| Komponen | Tampilan bersama |
+| --- | --- |
+| Tab nav-line-tabs | Teks awal #62858B, teks dan garis bawah aktif atau hover #087E82 |
+| Tombol app-action atau btn-icon-primary | Ikon teal #087E82 dan latar interaksi #EAF6F4 |
+| Fokus keyboard | Outline teal pada tab dan tombol aksi |
+
+Gunakan class umum `app-action` dan `app-tabs` bila diperlukan. `app-tabs` menjadi penanda umum, sedangkan aturan CSS tab saat ini menargetkan nav-line-tabs. Jangan mengembalikan gaya bersama ini ke folder Dashboard atau menyisipkan style di view. CSS modul digunakan untuk kebutuhan visual yang khusus modul. Warna semantik kesalahan dan peringatan tetap dipertahankan.
+
 ## Toolbar modul
+
+Untuk kontrol periode tahunan, gunakan [select tahun bersama](year-select.md). Wadah memakai teal soft Infinite, label dan nilai memakai font serta warna teks default Metronic, dan opsi aktif memakai teal. Partial bersama menangani rentang 2015 sampai tahun berjalan agar tidak diulang pada tiap modul.
 
 Toolbar memilih package dan controller berdasarkan rute CI4 yang cocok, bukan API URI CI3. Untuk controller Welcomepage dalam modul WelcomePage, contoh partial yang sudah ada adalah
 
@@ -48,4 +62,30 @@ Template tidak mengambil pageTitle untuk area breadcrumb. Isi judul dan breadcru
 
 Filter ditampilkan bila partial menghasilkan HTML. Tombol Reset berada di form filter, sedangkan tombol Terapkan memakai class `btn-apply` dan perlu ditangani JavaScript modul. Partial filter sebaiknya berisi kontrol form tanpa membuat form bersarang.
 
-Pengujian hanya dilakukan atas perintah pengguna. Dokumen ini mencatat struktur kode, bukan hasil verifikasi browser.
+## Menonaktifkan partial dengan benar
+
+Jangan memakai komentar HTML untuk menonaktifkan PHP. Contoh berikut dilarang dalam template aplikasi.
+
+```php
+<!-- <?php require __DIR__ . '/aside-footer.php'; ?> -->
+```
+
+PHP tetap mengeksekusi require sebelum mengirim HTML ke browser. Jika partial mengandung komentar HTML, penutup komentar di dalamnya dapat mengakhiri komentar luar. Sebagian HTML kemudian diproses browser dan tag penutup dapat menutup wadah layout terlalu awal.
+
+Gunakan komentar PHP untuk menonaktifkan pemanggilan.
+
+```php
+<?php // require __DIR__ . '/aside-footer.php'; ?>
+```
+
+Aturan yang sama berlaku pada require_once, include, include_once, dan kode PHP lain. Untuk pemanggilan yang tidak diperlukan lagi, hapus pemanggilannya.
+
+## Catatan perbaikan jarak Dashboard
+
+Pada pemeriksaan browser yang sebelumnya diizinkan pengguna, pemanggilan aside-footer.php di dalam komentar HTML menyebabkan kt_wrapper keluar dari wadah .page dan terdorong ke bawah. Perbaikannya menggunakan komentar PHP. Override sementara admin-layout.css beserta pemuatannya telah dihapus setelah penyebab ditemukan.
+
+Pertahankan kt_aside dan kt_wrapper di dalam .page. Periksa struktur HTML dan partial terlebih dahulu ketika menemukan jarak kosong yang besar. Hindari menutup masalah struktur dengan perubahan margin atau padding berulang.
+
+Verifikasi terbatas saat perbaikan sebelumnya mencatat batas bawah header pada 65px dan awal kartu pada 78px, yaitu jarak 13px, tanpa toolbar kosong. Angka ini adalah hasil satu kondisi desktop saat itu, bukan jaminan semua ukuran layar.
+
+Pengujian baru hanya dilakukan atas perintah pengguna. Pembaruan dokumentasi ini tidak menjalankan pengujian.

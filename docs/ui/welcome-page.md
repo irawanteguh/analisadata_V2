@@ -19,7 +19,7 @@ Bagian lainnya menampilkan perjalanan Data–Informasi–Wawasan–Keputusan, ak
 | JavaScript halaman | js/welcomepage/welcome.js |
 | Gambar banner | media/banners/faq-betawi-scatter.png |
 
-CSS dimuat head.php dan JavaScript dimuat script.php melalui pemetaan controller di `$templateModuleAssets`. View konten tidak memuat tag link atau script sendiri. CSS banner terletak di root agar bisa dipakai modul lain, tetapi saat ini hanya didaftarkan untuk WelcomePage.
+CSS ditemukan otomatis oleh head.php dan JavaScript ditemukan secara terpisah oleh script.php berdasarkan folder segmen pertama URL, dengan fallback nama modul dari controller rute CI4. View konten tidak memuat tag link atau script sendiri. CSS banner terletak di root dan dimuat sekali sebagai aset bersama halaman admin. Tidak diperlukan pemetaan manual untuk WelcomePage.
 
 ## Akses modul
 

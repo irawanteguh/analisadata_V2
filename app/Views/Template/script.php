@@ -8,6 +8,16 @@
 <script src="<?= $templateAsset('plugins/global/plugins.bundle.js') ?>"></script>
 <script defer src="<?= $templateAsset('plugins/global/fontawesome-6.5.1/js/all.min.js') ?>"></script>
 <script src="<?= $templateAsset('js/root/scripts.bundle.js') ?>"></script>
-<?php foreach ($templateModuleAssets['js'] as $templateJs): ?>
-<script defer src="<?= $templateAsset($templateJs) ?>"></script>
+<?php
+$templateModuleJs = [];
+foreach ($templateModuleCandidates as $templateJsModule) {
+    $templateJsDirectory = FCPATH . 'assets/js/' . $templateJsModule;
+    if (is_dir($templateJsDirectory)) {
+        $templateModuleJs = glob($templateJsDirectory . '/*.js') ?: [];
+        break;
+    }
+}
+?>
+<?php foreach ($templateModuleJs as $templateJs): ?>
+<script defer src="<?= $templateAsset('js/' . $templateJsModule . '/' . basename($templateJs)) ?>"></script>
 <?php endforeach; ?>

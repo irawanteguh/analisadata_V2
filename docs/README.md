@@ -14,6 +14,7 @@ Dependensi CI4 telah dipasang. Dokumentasi mencatat implementasi menu Oracle, te
 | Arsitektur | [Strategi frontend](architecture/frontend-strategy.md) | Metronic sebagai tampilan utama dan React sesuai kebutuhan interaksi |
 | UI | [Tata letak admin](ui/admin-layout.md) | Komponen visual dan tampilan responsif |
 | UI | [WelcomePage](ui/welcome-page.md) | Banner Infinite, akses modul, dan aset halaman sambutan |
+| UI | [Select tahun bersama](ui/year-select.md) | Rentang 2015–tahun berjalan, konfigurasi partial, dan tema kontrol periode |
 | UI | [Palet warna](ui/color-palette.md) | Tema teal terang, referensi warna pengguna, dan usulan fungsi |
 | UX | [Alur navigasi](ux/navigation-flow.md) | Interaksi, fokus, dan perilaku menu |
 | Basis data | [Referensi tabel dan view](database/table-reference.md) | Pemetaan sumber, kolom, relasi, dan status verifikasi |

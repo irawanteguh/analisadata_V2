@@ -17,9 +17,9 @@ LandingPage menggunakan tata letak publiknya sendiri. Aturan pemuatan aset admin
 
 `head.php` memuat metadata dan CSS. `script.php` memuat JavaScript. View konten modul tidak menyisipkan tag pemuatan CSS atau JavaScript.
 
-Pemilihan aset menggunakan controller hasil pencocokan rute CI4 melalui `service('router')->controllerName()`. Dengan demikian URL `welcomepage` dan `WelcomePage/Welcomepage` memilih aset yang sama. Nama segmen URL tidak langsung digabungkan ke jalur berkas.
+Pemilihan aset menggunakan segmen pertama URL dari URI CI4, dinormalisasi ke huruf kecil dan dibatasi ke huruf, angka, underscore, serta tanda hubung. Jika folder aset segmen tidak ada, nama modul dari controller rute CI4 digunakan sebagai fallback. URL welcomepage dan WelcomePage/Welcomepage memilih folder welcomepage.
 
-`$templateModuleAssets` berisi daftar CSS dan JavaScript untuk controller aktif. Saat menambahkan aset modul, daftarkan jalur yang diperlukan di pemetaan ini. Mekanisme saat ini berupa pemetaan eksplisit untuk WelcomePage, bukan pemindaian otomatis folder aset.
+Tidak ada pemetaan manual per controller. head.php mencari seluruh berkas langsung *.css di public/assets/css/<segmen-atau-modul>/, sedangkan script.php secara terpisah mencari *.js di public/assets/js/<segmen-atau-modul>/. Folder pertama yang ada dipilih, tanpa pemindaian rekursif. Folder kosong menghasilkan daftar kosong. Berkas dimuat menurut urutan nama bawaan glob. JavaScript memakai defer dan dimuat setelah plugin serta skrip inti. Folder JavaScript otomatis hanya berisi entry point browser, agar helper yang diimpor tidak dieksekusi dua kali.
 
 | Jenis | Lokasi | Pemuatan |
 | --- | --- | --- |
@@ -27,13 +27,16 @@ Pemilihan aset menggunakan controller hasil pencocokan rute CI4 melalui `service
 | CSS inti | `css/root/style.bundle.css` | head.php |
 | Ikon | `plugins/global/bootstrap-icons/`, `plugins/global/fontawesome-6.5.1/` | head.php dan script.php sesuai jenis aset |
 | Tema menu | `css/root/navigation-menu.css` | head.php |
+| Tema komponen bersama | `css/root/theme.css` | head.php, satu kali untuk seluruh halaman admin |
 | CSS WelcomePage | `css/welcomepage/welcome.css` | head.php, hanya controller WelcomePage |
-| Banner bersama | `css/root/banner.css` | head.php, saat ini didaftarkan untuk WelcomePage |
+| Banner bersama | `css/root/banner.css` | head.php, sekali untuk halaman admin |
 | JavaScript inti | `js/root/scripts.bundle.js` | script.php setelah plugin global |
 | JavaScript WelcomePage | `js/welcomepage/welcome.js` | script.php dengan defer, hanya controller WelcomePage |
 | Gambar banner | `media/banners/faq-betawi-scatter.png` | Dirujuk banner.css |
 
-Jalur tabel dihitung dari `public/assets/`. Banner di folder root merupakan aset yang dapat digunakan bersama, tetapi tidak harus dimuat pada halaman yang tidak memakainya. JavaScript WelcomePage tetap khusus modul.
+Jalur tabel dihitung dari `public/assets/`. Banner di folder root dimuat sebagai aset bersama halaman admin. JavaScript WelcomePage tetap khusus modul dan ditemukan otomatis dari folder welcomepage.
+
+Gaya tab dan tombol aksi Dashboard telah dipindahkan ke `css/root/theme.css`. Berkas `css/dashboard/dashboard.css` dan pemetaan CSS khusus Dashboard tidak lagi digunakan. Jangan membuat salinan gaya tema tersebut pada modul baru. Tab bergaris mengikuti selector `nav-line-tabs`, sedangkan tombol aksi bersama menggunakan `app-action` atau `btn-icon-primary`.
 
 Urutan CSS saat ini menempatkan CSS WelcomePage sebelum banner bersama. Pertahankan urutan ini karena gaya banner mengikuti referensi Infinite dan menyesuaikan tampilan judul banner.
 
