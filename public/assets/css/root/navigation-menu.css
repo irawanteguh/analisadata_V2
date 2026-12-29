@@ -1,0 +1,35 @@
+/* Navigation theme adapted from the local Infinite reference. */
+:is(#kt_aside, #kt_header_menu, [data-kt-drawer-name="header-menu"]) {
+    --nav-ink: #234a54;
+    --nav-muted: #526d75;
+    --nav-teal: #087e82;
+    --nav-soft: #eaf6f4;
+    --nav-line: #dce9e5;
+}
+#kt_aside.aside-light { background: #fff; border-right: 1px solid var(--nav-line); box-shadow: none; }
+#kt_aside_menu { padding-inline: 10px; }
+#kt_aside_menu .menu-item > .menu-link { margin-block: 2px; border-radius: 9px; min-height: 40px; }
+#kt_aside_menu .menu-section { color: var(--nav-muted) !important; font-size: 10px; font-weight: 600; letter-spacing: .12em; }
+:is(#kt_aside_menu, #kt_header_menu) .menu-item > .menu-link { color: var(--nav-ink); }
+:is(#kt_aside_menu, #kt_header_menu) .menu-item > .menu-link .menu-title { color: inherit; }
+:is(#kt_aside_menu, #kt_header_menu) .menu-icon,
+:is(#kt_aside_menu, #kt_header_menu) .menu-icon i { color: #9298b0; }
+:is(#kt_aside_menu, #kt_header_menu) .menu-item > .menu-link:is(:hover, :focus-visible, .active):not(.disabled),
+:is(#kt_aside_menu, #kt_header_menu) .menu-item:is(.hover, .here, .show) > .menu-link:not(.disabled) {
+    color: var(--nav-teal) !important;
+    background-color: var(--nav-soft) !important;
+}
+:is(#kt_aside_menu, #kt_header_menu) .menu-item > .menu-link:is(:hover, :focus-visible, .active):not(.disabled) :is(.menu-title, .menu-icon, .menu-icon i),
+:is(#kt_aside_menu, #kt_header_menu) .menu-item:is(.hover, .here, .show) > .menu-link:not(.disabled) :is(.menu-title, .menu-icon, .menu-icon i) { color: var(--nav-teal) !important; }
+:is(#kt_aside_menu, #kt_header_menu) .menu-link:is(:hover, :focus-visible, .active) .menu-icon svg [fill]:not([fill="none"]):not(.permanent):not(g),
+:is(#kt_aside_menu, #kt_header_menu) .menu-item:is(.hover, .here, .show) > .menu-link .menu-icon svg [fill]:not([fill="none"]):not(.permanent):not(g) { fill: var(--nav-teal) !important; }
+:is(#kt_aside_menu, #kt_header_menu) .menu-link:is(:hover, :focus-visible, .active) .menu-bullet .bullet,
+:is(#kt_aside_menu, #kt_header_menu) .menu-item:is(.hover, .here, .show) > .menu-link .menu-bullet .bullet { background-color: var(--nav-teal) !important; }
+#kt_aside_menu a.menu-link.active { box-shadow: inset 3px 0 var(--nav-teal); }
+#kt_header_menu > .menu-item > .menu-link { border-radius: 9px; font-size: 12px; font-weight: 500; }
+#kt_header_menu .menu-title { overflow-wrap: anywhere; }
+#kt_header_menu .menu-sub { background: #fff; }
+:is(#kt_aside_menu, #kt_header_menu) .menu-link:focus-visible { outline: 2px solid var(--nav-teal); outline-offset: 2px; }
+@media (prefers-reduced-motion: no-preference) {
+    :is(#kt_aside_menu, #kt_header_menu) .menu-link { transition: color 150ms, background-color 150ms; }
+}
