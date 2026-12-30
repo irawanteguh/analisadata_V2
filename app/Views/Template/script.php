@@ -8,6 +8,12 @@
 <script src="<?= $templateAsset('plugins/global/plugins.bundle.js') ?>"></script>
 <script defer src="<?= $templateAsset('plugins/global/fontawesome-6.5.1/js/all.min.js') ?>"></script>
 <script src="<?= $templateAsset('js/root/scripts.bundle.js') ?>"></script>
+<script defer src="<?= $templateAsset('plugins/custom/datatables/datatables.bundle.js') ?>"></script>
+<script defer src="<?= $templateAsset('js/root/filterdatatables.js') ?>"></script>
+<script defer src="<?= $templateAsset('js/root/empty-state.js') ?>"></script>
+<script defer src="<?= $templateAsset('js/root/aggregate.js') ?>"></script>
+<script defer src="<?= $templateAsset('js/root/downloadexcel.js') ?>"></script>
+<script defer src="<?= $templateAsset('js/root/charts.js') ?>"></script>
 <?php
 $templateModuleJs = [];
 foreach ($templateModuleCandidates as $templateJsModule) {

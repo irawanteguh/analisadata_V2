@@ -6,6 +6,8 @@ Aturan ini melengkapi [panduan utama](../../AGENTS.md) dan berlaku untuk model b
 
 ## Penulisan query model
 
+Dashboard memiliki pengecualian yang diminta pengguna untuk mengambil row dan melakukan agregasi di JavaScript bersama. Untuk volume tahunan, method getIgdRows, getRiRows, dan getRjRows mengembalikan Generator dengan getUnbufferedRow('array'), serta freeResult dalam finally. Pertahankan kontrak streaming pada controller. Aturan hasil array atau objek di bawah tetap berlaku untuk model biasa. Lihat [alur data Dashboard](../analytics/dashboard-data-flow.md).
+
 - Satu method memiliki satu tujuan pengambilan data, parameter eksplisit, dan SQL utuh dalam variabel `$query`. Jangan menambahkan pembentuk SQL generik untuk operasi sederhana.
 - Tulis keyword SQL dengan huruf kapital dan susun SELECT, FROM, JOIN, ON, WHERE, ORDER BY pada baris terpisah. Kolom SELECT ditulis satu per baris. Gunakan alias tabel A, B, C sesuai kebutuhan dan alias hasil yang jelas.
 - Tulis relasi JOIN secara eksplisit. Pilih INNER JOIN atau LEFT JOIN sesuai kebutuhan data HMVC. Larangan LEFT JOIN khusus SATUSEHAT tidak diperluas ke HMVC.

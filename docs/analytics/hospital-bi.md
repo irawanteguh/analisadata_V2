@@ -4,6 +4,8 @@
 
 Dokumen ini menyimpan keputusan untuk pengembangan setelah template admin siap. Beranda tahap pertama tidak mengakses SIMRS.
 
+Dashboard kini memiliki implementasi pengambilan row Oracle dan agregasi browser yang dicatat dalam [alur data Dashboard](dashboard-data-flow.md). Pilihan interval refresh dan RBAC di bawah tetap merupakan rancangan, belum menjadi fitur otomatis yang tersedia.
+
 ## Keputusan yang sudah disepakati
 
 - Dasbor direksi, analisis pelayanan dan keuangan, indikator rumah sakit, serta eksplorasi data dengan filter dikembangkan bertahap.

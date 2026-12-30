@@ -15,6 +15,11 @@ Dependensi CI4 telah dipasang. Dokumentasi mencatat implementasi menu Oracle, te
 | UI | [Tata letak admin](ui/admin-layout.md) | Komponen visual dan tampilan responsif |
 | UI | [WelcomePage](ui/welcome-page.md) | Banner Infinite, akses modul, dan aset halaman sambutan |
 | UI | [Select tahun bersama](ui/year-select.md) | Rentang 2015–tahun berjalan, konfigurasi partial, dan tema kontrol periode |
+| UI | [Tema tabel bersama](ui/table-theme.md) | Referensi Infinite, outline, header teal soft, dan pagination teal |
+| UI | [Download Excel bersama](ui/excel-export.md) | Fungsi root, sheet per tab, seluruh data agregasi, serta tanggal dan jam download WIB |
+| UI | [Grafik dan agregasi bersama](ui/shared-charts-aggregation.md) | AppAggregate, chart area dan donut, label data, anotasi rata-rata, dan format angka |
+| Analitik | [Alur data Dashboard](analytics/dashboard-data-flow.md) | Tiga dataset, streaming NDJSON, agregasi browser, status pemuatan, dan definisi executive |
+| UI | [Kartu dan empty state bersama](ui/shared-card-empty-state.md) | Class kartu analitik, penanda data kosong, dan batas integrasi |
 | UI | [Palet warna](ui/color-palette.md) | Tema teal terang, referensi warna pengguna, dan usulan fungsi |
 | UX | [Alur navigasi](ux/navigation-flow.md) | Interaksi, fokus, dan perilaku menu |
 | Basis data | [Referensi tabel dan view](database/table-reference.md) | Pemetaan sumber, kolom, relasi, dan status verifikasi |

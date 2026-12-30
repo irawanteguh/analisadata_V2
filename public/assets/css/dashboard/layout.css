@@ -1,0 +1,5 @@
+.dashboard-layout .dashboard-detail { margin-top: 24px; }
+.dashboard-layout .table th:nth-child(2) { min-width: 170px; }
+@media (max-width: 767.98px) {
+    .dashboard-layout .dashboard-detail { margin-top: 20px; }
+}

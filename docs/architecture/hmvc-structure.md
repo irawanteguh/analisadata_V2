@@ -28,6 +28,14 @@ Tidak ada pemetaan manual per controller. head.php mencari seluruh berkas langsu
 | Ikon | `plugins/global/bootstrap-icons/`, `plugins/global/fontawesome-6.5.1/` | head.php dan script.php sesuai jenis aset |
 | Tema menu | `css/root/navigation-menu.css` | head.php |
 | Tema komponen bersama | `css/root/theme.css` | head.php, satu kali untuk seluruh halaman admin |
+| Tema tabel bersama | `css/root/table-theme.css` | head.php, setelah theme.css untuk tabel admin |
+| Layout kartu bersama | `css/root/card-layout.css` | head.php, satu kali; aktif pada wrapper app-card-layout |
+| Empty state bersama | `js/root/empty-state.js` | script.php dengan defer setelah skrip inti; aktif melalui penanda data |
+| Agregasi bersama | `js/root/aggregate.js` | script.php sebelum JavaScript modul |
+| Grafik bersama | `js/root/charts.js` | script.php setelah plugin global yang menyediakan ApexCharts |
+| Download Excel bersama | `js/root/downloadexcel.js` | script.php sebelum handler modul |
+| Plugin DataTables | `plugins/custom/datatables/datatables.bundle.js` dan CSS pasangannya | script.php sebelum helper dan head.php sebelum tema tabel |
+| Helper DataTables | `js/root/filterdatatables.js` | script.php setelah plugin DataTables |
 | CSS WelcomePage | `css/welcomepage/welcome.css` | head.php, hanya controller WelcomePage |
 | Banner bersama | `css/root/banner.css` | head.php, sekali untuk halaman admin |
 | JavaScript inti | `js/root/scripts.bundle.js` | script.php setelah plugin global |

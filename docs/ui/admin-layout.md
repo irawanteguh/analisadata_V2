@@ -35,6 +35,10 @@ Referensi tabel dan asumsi relasi dijelaskan di [referensi database](../database
 
 ## Tema komponen bersama
 
+Gunakan [kartu dan empty state bersama](shared-card-empty-state.md) untuk pola kartu analitik lintas modul. card-layout.css dan empty-state.js berada di root dan dimuat sekali oleh template. Setiap modul mengaktifkannya melalui class dan atribut yang didokumentasikan.
+
+Tema tabel mengikuti [panduan tabel bersama](table-theme.md) dan dimuat dari css/root/table-theme.css. Outline tabel tetap dipertahankan sesuai pilihan pengguna. Jangan menghapus outline ketika memperbarui gaya Infinite.
+
 `public/assets/css/root/theme.css` dimuat sekali melalui head.php untuk semua halaman admin. Tema ini melengkapi CSS navigasi, dengan aturan berikut.
 
 | Komponen | Tampilan bersama |

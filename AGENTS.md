@@ -52,6 +52,23 @@ Gunakan folder sesuai konteks dan nama berkas deskriptif dalam `kebab-case` sesu
 
 ## Tema UI bersama
 
+- Gunakan `public/assets/css/root/card-layout.css` untuk pola kartu analitik bersama dengan wrapper `app-card-layout` dan toolbar kartu `app-card-toolbar`. Pertahankan ID tab, tabel, dan grafik ketika mengubah tata letak. CSS khusus modul hanya mengatur kebutuhan khusus, seperti jarak kartu detail atau lebar kolom.
+- Gunakan `public/assets/js/root/empty-state.js` untuk tampilan kosong lintas modul. Wrapper harus memiliki `data-empty-state-scope`, grafik `data-empty-chart`, dan tbody `data-empty-table`. Pesan dapat diatur melalui `data-empty-title` dan `data-empty-description` pada wrapper. Jangan mengaktifkan otomatis pada semua grafik atau tabel aplikasi tanpa penanda.
+- Muat card-layout.css dan empty-state.js sekali melalui head.php dan script.php. Komponen membaca data-load-state pada wrapper untuk membedakan loading, ready, dan error serta memantau isi DOM. Jangan menganggap tampilan kosong sebagai bukti hasil kueri kosong. Lihat [kartu dan empty state bersama](docs/ui/shared-card-empty-state.md).
+- Spinner bersama memakai class app-loading-spinner dari theme.css dengan animasi lapisan, dasar teal #087E82, lapisan light teal #B8E3DC, dan ukuran default 48px. Hormati prefers-reduced-motion. Tempatkan di tengah area kosong tabel atau grafik.
+- Gunakan initDataTable dari js/root/filterdatatables.js untuk pagination bersama. Inisialisasi setelah data lengkap tersedia dan hancurkan instance sebelum mengganti baris pada pergantian periode. Pertahankan seluruh data agregasi untuk ekspor, bukan hanya halaman tabel aktif.
+- Grafik memakai AppCharts.area dan AppCharts.donut dari js/root/charts.js. Area default 400px, label data teal dengan teks putih, rentang sumbu 10% di luar nilai terendah dan tertinggi, serta anotasi rata-rata merah dengan teks putih. Angka tampilan dibulatkan tanpa desimal. Lihat [grafik dan agregasi bersama](docs/ui/shared-charts-aggregation.md).
+
+## Alur data Dashboard
+
+- Pertahankan pembagian pengambilan data IGD, RI, RJ dan tampilkan hasil hanya setelah seluruh dataset lengkap. Jangan menampilkan ringkasan parsial. Pergantian tahun membatalkan permintaan sebelumnya.
+- Dashboard menggunakan row Oracle melalui Generator dan NDJSON, lalu agregasi JavaScript bersama AppAggregate. Ini merupakan kebutuhan khusus yang telah diminta pengguna, lihat [implementasi Dashboard](docs/analytics/dashboard-data-flow.md). Pertahankan SQL berparameter dan pembebasan recordset.
+- Jangan menampilkan teks progres dataset atau jumlah baris diproses. Gunakan spinner dan pesan pada area kosong saat loading, serta pesan kesalahan dan tombol Coba lagi jika gagal.
+- Saat ini chart executive memakai IS_EXE_REG, sedangkan tabel detail memakai IS_EXE_TRX sesuai query lama. Jangan menyamakan definisi diam-diam. Catat bahwa kedua hasil dapat berbeda.
+
+- Tema tabel admin mengikuti referensi Infinite dan dimuat satu kali dari `public/assets/css/root/table-theme.css` melalui head.php. Pertahankan outline pada wadah table-responsive dengan border `1px solid #DCE9E5` dan radius 9px; jangan menghapus border luar saat menyamakan tema.
+- Header tabel memakai latar `#EFF7F5`, teks `#62858B`, sudut tepi membulat, dan baris pemisah tipis. Pagination aktif memakai teal `#087E82` dengan teks putih; hover memakai teal soft. Jangan mengubah data, struktur kolom, atau menambahkan pagination palsu hanya untuk meniru tampilan. Lihat [tema tabel bersama](docs/ui/table-theme.md).
+
 - Gunakan partial `app/Views/Template/controls/year-select.php` untuk select tahun lintas modul. Rentang tetap 2015 sampai tahun berjalan berdasarkan Asia/Jakarta, urutan terbaru lebih dahulu, dan default tahun berjalan. Kirim konfigurasi `$yearSelect` berisi `id` unik, `name`, dan opsional `selected`; jangan mengulang perhitungan tahun pada tiap modul.
 - Wadah `app-toolbar-period` menggunakan teal soft Infinite `#EAF6F4`. Label dan nilai tahun mengikuti warna teks serta font bawaan Metronic. Opsi dropdown terpilih atau disorot memakai latar teal `#087E82` dengan teks putih. Semua gaya berada di `public/assets/css/root/theme.css`; jangan menambahkan override font teal pada nilai select.
 - Komponen tahun hanya menyediakan kontrol UI. Penanganan perubahan periode dan pemuatan data tetap berada di JavaScript modul. Lihat [komponen select tahun](docs/ui/year-select.md).
@@ -60,6 +77,15 @@ Gunakan folder sesuai konteks dan nama berkas deskriptif dalam `kebab-case` sesu
 - Tab `nav-line-tabs` menggunakan teks serta garis bawah teal `#087E82` saat aktif atau hover. Tombol aksi bersama memakai class `app-action`; tombol `btn-icon-primary` juga mengikuti tema teal dengan latar interaksi `#EAF6F4`.
 - Gunakan nama class umum untuk komponen bersama, seperti `app-action` dan `app-tabs`, bukan nama yang terikat Dashboard. Gaya yang benar-benar khusus modul tetap berada di folder CSS modul.
 - Pertahankan ikon, class struktur Metronic, status aktif, fokus keyboard, dan perilaku komponen. Jangan mengubah warna semantik peringatan atau kesalahan hanya untuk menyamakan tema.
+
+## Download Excel bersama
+
+- Gunakan `AppExcel.download(sheets, fileName, period)` dari `public/assets/js/root/downloadexcel.js`, dimuat sekali melalui `Template/script.php`. Siapkan dataset pada JavaScript modul tanpa menyalin fungsi pembentukan workbook.
+- Menu menggunakan judul `Actions` dan label `Download Excel` dengan ikon `bi bi-file-earmark-excel`, class `app-action`, serta teks dan ikon teal dari tema root.
+- Ekspor mencakup seluruh data agregasi kartu, termasuk tab tidak aktif dan baris di luar halaman pagination. Setiap dataset tab menjadi worksheet terpisah dengan nama yang unik.
+- Baris pertama setiap sheet mencantumkan tanggal dan jam download berdasarkan `Asia/Jakarta` dengan penanda WIB. Baris kedua mencantumkan periode. Pertahankan angka sebagai nilai numerik dan sertakan total.
+- Dashboard hanya mengizinkan download setelah seluruh dataset selesai dimuat. Hindari ekspor hasil parsial saat loading atau gagal.
+- Implementasi saat ini memakai Excel SpreadsheetML XML berakhiran `.xls`, bukan workbook OOXML `.xlsx`. Jangan mengubah ekstensi saja untuk mengklaim format XLSX. Lihat [Download Excel bersama](docs/ui/excel-export.md) untuk kontrak dan batas implementasi.
 
 ## Format penulisan kode
 

@@ -32,8 +32,8 @@
 			</div>
 		</div>
 		<?php require __DIR__ . '/drawer.php'; ?>
-		<?php require __DIR__ . '/toggle.php'; ?>
-		<?php require __DIR__ . '/toggle-body.php'; ?>
+		<?php // require __DIR__ . '/toggle.php'; ?>
+		<?php // require __DIR__ . '/toggle-body.php'; ?>
 		<?php require __DIR__ . '/modal.php'; ?>
 		<?php require __DIR__ . '/scrolltop.php'; ?>
 		<?php require __DIR__ . '/script.php'; ?>

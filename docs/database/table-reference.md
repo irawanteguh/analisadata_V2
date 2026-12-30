@@ -38,6 +38,33 @@ Tipe Oracle, ukuran, nullable, constraint, dan klasifikasi sensitivitas semua ko
 
 Belum ada eksekusi kueri, pemeriksaan metadata, atau pengujian koneksi untuk memverifikasi referensi ini.
 
+## Sumber Dashboard dari kode
+
+Daftar berikut berasal dari pembacaan Modeldashboard pada aplikasi saat ini dan referensi query lama dataanalyst. Nama objek dan penggunaannya dicatat dari kode, bukan hasil pemeriksaan metadata Oracle. Tipe kolom, primary key, constraint, indeks, serta kardinalitas relasi belum diverifikasi.
+
+| Objek | Penggunaan dalam query Dashboard |
+| --- | --- |
+| SR01_KEU_EPISODE | Sumber episode IGD, RI, RJ, filter lokasi 001, aktif, status, tanggal, jenis episode, dan poli |
+| SR01_PASIEN_IGD | Keberadaan episode IGD berdasarkan pasien dan episode |
+| SR01_KEU_REKANAN_MS | Nama provider berdasarkan REKANAN_ID |
+| SR01_MED_DOKTER_MS | Nama dokter berdasarkan DOKTER_ID |
+| SR01_RMN_DOKTER_MS | Pemetaan dokter ke KOLEGIUM_ID |
+| SR01_RMN_KOLEGIUM_MS | Nama kolegium |
+| SR01_MED_POLI_MS | Keterangan poli aktif berdasarkan POLI_ID |
+| WEB_CO_REGISTRASI_ONLINE_HD | Registrasi aktif dengan IS_EXE Y untuk IS_EXE_REG |
+| SR01_KEU_TRANSCTR_IT | Transaksi layanan aktif untuk IS_EXE_TRX |
+| SR01_SYS_PARAMETER | Parameter ADMEXE001 sampai ADMEXE010, NILAI dihubungkan ke LAYAN_ID transaksi |
+| SR01_GEN_PASIEN_MS | Keberadaan pasien aktif dengan penanda disabilitas |
+| SR01_KEU_TRANSCTR_MCU | Sumber layanan paket MCU untuk episode |
+| SR01_KEU_LAYAN_MS | Nama layanan dan kategori paket MCU |
+| SR01_MED_PRWT_TR | Keberadaan pelayanan RJ yang memenuhi filter status |
+
+Query menggunakan PASIEN_ID dan EPISODE_ID secara internal. Keduanya tidak dipilih sebagai kolom row yang dikirim ke browser. Model masih mengirim dimensi dokter, provider, poli, bulan, dan penanda layanan untuk agregasi.
+
+Subquery skalar dimensi mengasumsikan hasil tunggal. Jangan mengganti menjadi JOIN tanpa memeriksa kemungkinan penggandaan row. EXISTS menyatakan keberadaan dan tidak menambah jumlah row sumber. Makna satu row sumber sebagai unit hitung bisnis masih memerlukan validasi angka terhadap laporan pembanding.
+
+Penanda IS_EXE_REG dan IS_EXE_TRX memakai sumber berbeda. Lihat [alur data Dashboard](../analytics/dashboard-data-flow.md) untuk pemakaian masing-masing pada chart dan tabel. Dokumen ini tidak menyatakan bahwa kedua definisi telah disamakan.
+
 ## Daftar kebutuhan data
 
 | Kebutuhan | Sumber yang direncanakan | Makna satu baris yang perlu dikonfirmasi | Status |

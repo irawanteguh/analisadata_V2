@@ -47,10 +47,13 @@ foreach ($templateModuleCandidates as $templateModule) {
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700" />
 <link rel="stylesheet" href="<?= $templateAsset('plugins/global/plugins.bundle.css') ?>" />
 <link rel="stylesheet" href="<?= $templateAsset('css/root/style.bundle.css') ?>" />
+<link rel="stylesheet" href="<?= $templateAsset('plugins/custom/datatables/datatables.bundle.css') ?>" />
 <link rel="stylesheet" href="<?= $templateAsset('plugins/global/bootstrap-icons/bootstrap-icons.min.css') ?>" />
 <link rel="stylesheet" href="<?= $templateAsset('plugins/global/fontawesome-6.5.1/css/all.min.css') ?>" />
 <link rel="stylesheet" href="<?= $templateAsset('css/root/navigation-menu.css') ?>" />
 <link rel="stylesheet" href="<?= $templateAsset('css/root/theme.css') ?>" />
+<link rel="stylesheet" href="<?= $templateAsset('css/root/table-theme.css') ?>" />
+<link rel="stylesheet" href="<?= $templateAsset('css/root/card-layout.css') ?>" />
 <?php foreach ($templateModuleCss as $templateCss): ?>
 <link rel="stylesheet" href="<?= $templateAsset('css/' . $templateModule . '/' . basename($templateCss)) ?>" />
 <?php endforeach; ?>
